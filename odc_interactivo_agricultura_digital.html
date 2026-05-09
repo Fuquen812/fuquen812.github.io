@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ODC · Transformación Digital Agrícola</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --verde:      #2D6A4F;
+  --verde-claro:#52B788;
+  --verde-palido:#D8F3DC;
+  --tierra:     #A0522D;
+  --tierra-claro:#E9C46A;
+  --crema:      #F8F4EE;
+  --blanco:     #FFFFFF;
+  --gris-texto: #2C2C2C;
+  --gris-medio: #6B7280;
+  --gris-linea: #E5E0D8;
+  --rojo-error: #C0392B;
+  --azul-info:  #1565C0;
+  --radius:     14px;
+  --sombra:     0 4px 24px rgba(45,106,79,0.10);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--crema);
+  color: var(--gris-texto);
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse at 10% 20%, rgba(82,183,136,0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 80%, rgba(45,106,79,0.08) 0%, transparent 50%);
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--verde);
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0; right: 0;
+  height: 40px;
+  background: var(--crema);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+.header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 36px 24px 56px;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+.avatar-header {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: var(--verde-claro);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 34px;
+  flex-shrink: 0;
+  border: 3px solid rgba(255,255,255,0.3);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+.header-text h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px, 4vw, 28px);
+  color: #fff;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+.header-text p {
+  color: rgba(255,255,255,0.75);
+  font-size: 14px;
+  font-weight: 300;
+  max-width: 520px;
+}
+.badge-unc {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.9);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* ── NAVEGACIÓN DE MÓDULOS ── */
+.nav-modulos {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 24px 0;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.nav-btn {
+  background: var(--blanco);
+  border: 1.5px solid var(--gris-linea);
+  border-radius: 30px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gris-medio);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.nav-btn:hover { border-color: var(--verde-claro); color: var(--verde); }
+.nav-btn.activo {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: #fff;
+}
+
+/* ── CONTENEDOR PRINCIPAL ── */
+.main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 24px 60px;
+}
+
+/* ── MÓDULO ── */
+.modulo { display: none; animation: fadeIn 0.4s ease; }
+.modulo.visible { display: block; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── TARJETA AVATAR + GUION ── */
+.card-avatar {
+  background: var(--blanco);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  margin-bottom: 22px;
+  box-shadow: var(--sombra);
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  border-left: 4px solid var(--verde-claro);
+}
+.avatar-icon {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.avatar-icon.verde  { background: var(--verde-palido); }
+.avatar-icon.tierra { background: #FDEBD0; }
+.avatar-icon.azul   { background: #E3F2FD; }
+.avatar-icon.morado { background: #EDE7F6; }
+
+.guion-nombre {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--verde);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.guion-texto {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--gris-texto);
+}
+.guion-texto strong { color: var(--verde); font-weight: 500; }
+
+/* ── SECCIÓN TEÓRICA ── */
+.seccion-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--verde);
+  margin: 28px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--gris-linea);
+}
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.info-card {
+  background: var(--blanco);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--sombra);
+  border-top: 3px solid var(--verde-claro);
+}
+.info-card .ic-titulo {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--verde);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.info-card .ic-titulo span { font-size: 18px; }
+.info-card p { font-size: 13px; color: var(--gris-medio); line-height: 1.55; }
+
+/* ── ESTADÍSTICA DESTACADA ── */
+.stat-box {
+  background: linear-gradient(135deg, var(--verde) 0%, var(--verde-claro) 100%);
+  border-radius: var(--radius);
+  padding: 22px 28px;
+  color: #fff;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.stat-numero {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.stat-desc { font-size: 14px; opacity: 0.9; line-height: 1.5; }
+
+/* ── CUESTIONARIO ── */
+.quiz-container {
+  background: var(--blanco);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--sombra);
+  margin-bottom: 22px;
+}
+.quiz-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--gris-linea);
+}
+.quiz-header .tag {
+  background: var(--verde-palido);
+  color: var(--verde);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+.quiz-header h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  color: var(--gris-texto);
+}
+.progreso-bar {
+  height: 4px;
+  background: var(--gris-linea);
+  border-radius: 2px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+.progreso-fill {
+  height: 100%;
+  background: var(--verde-claro);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+.pregunta-num {
+  font-size: 11px;
+  color: var(--gris-medio);
+  font-weight: 500;
+  margin-bottom: 8px;
+  letter-spacing: 0.04em;
+}
+.pregunta-texto {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--gris-texto);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+.opciones { display: flex; flex-direction: column; gap: 10px; }
+.opcion {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--gris-linea);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--crema);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--gris-texto);
+  text-align: left;
+  font-family: 'DM Sans', sans-serif;
+  width: 100%;
+}
+.opcion:hover:not(:disabled) { border-color: var(--verde-claro); background: #f0faf4; }
+.opcion .letra {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--blanco);
+  border: 1.5px solid var(--gris-linea);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+  color: var(--gris-medio);
+  transition: all 0.2s;
+}
+.opcion.correcta { border-color: var(--verde-claro); background: #e8f8f0; }
+.opcion.correcta .letra { background: var(--verde-claro); border-color: var(--verde-claro); color: #fff; }
+.opcion.incorrecta { border-color: #e57373; background: #fdecea; }
+.opcion.incorrecta .letra { background: #e57373; border-color: #e57373; color: #fff; }
+.opcion:disabled { cursor: default; }
+
+.feedback-box {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  display: none;
+}
+.feedback-box.show { display: block; animation: fadeIn 0.3s ease; }
+.feedback-box.ok  { background: #e8f8f0; border-left: 4px solid var(--verde-claro); color: var(--verde); }
+.feedback-box.mal { background: #fdecea; border-left: 4px solid #e57373; color: var(--rojo-error); }
+
+.btn-siguiente {
+  margin-top: 18px;
+  padding: 12px 28px;
+  background: var(--verde);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+  display: none;
+}
+.btn-siguiente:hover { background: var(--verde-claro); }
+.btn-siguiente.show { display: inline-block; animation: fadeIn 0.3s ease; }
+
+/* ── RESULTADO QUIZ ── */
+.resultado-quiz {
+  text-align: center;
+  padding: 10px 0 4px;
+  display: none;
+}
+.resultado-quiz.show { display: block; animation: fadeIn 0.4s ease; }
+.resultado-quiz .score {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px;
+  color: var(--verde);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.resultado-quiz .score-label {
+  font-size: 14px;
+  color: var(--gris-medio);
+  margin-bottom: 16px;
+}
+.resultado-quiz .mensaje {
+  font-size: 15px;
+  color: var(--gris-texto);
+  max-width: 400px;
+  margin: 0 auto 20px;
+  line-height: 1.6;
+}
+.btn-reiniciar {
+  padding: 11px 26px;
+  background: transparent;
+  color: var(--verde);
+  border: 1.5px solid var(--verde);
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+}
+.btn-reiniciar:hover { background: var(--verde); color: #fff; }
+
+/* ── ESCENARIO DE DECISIÓN ── */
+.escenario-container {
+  background: var(--blanco);
+  border-radius: var(--radius);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+.escenario-img {
+  background: linear-gradient(135deg, #1B4332 0%, var(--verde) 50%, var(--verde-claro) 100%);
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  position: relative;
+}
+.escenario-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg, transparent, transparent 10px,
+    rgba(255,255,255,0.03) 10px, rgba(255,255,255,0.03) 20px
+  );
+}
+.escenario-body { padding: 24px 28px; }
+.escenario-tag {
+  display: inline-block;
+  background: #FFF3CD;
+  color: #856404;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+.escenario-body h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: var(--gris-texto);
+}
+.escenario-body .contexto {
+  font-size: 14px;
+  color: var(--gris-medio);
+  line-height: 1.65;
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  background: var(--crema);
+  border-radius: 8px;
+  border-left: 3px solid var(--tierra-claro);
+}
+.decisiones { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.decision-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--crema);
+  border: 1.5px solid var(--gris-linea);
+  border-radius: 10px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 14px;
+  color: var(--gris-texto);
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+  line-height: 1.45;
+  width: 100%;
+}
+.decision-btn:hover:not(:disabled) { border-color: var(--tierra-claro); background: #fffbf0; }
+.decision-btn .d-num {
+  width: 26px; height: 26px;
+  border-radius: 6px;
+  background: var(--blanco);
+  border: 1.5px solid var(--gris-linea);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  color: var(--gris-medio);
+}
+.decision-btn:disabled { cursor: default; opacity: 0.7; }
+.decision-btn.elegida { border-color: var(--tierra-claro); background: #fffbf0; }
+.decision-btn.elegida .d-num { background: var(--tierra-claro); border-color: var(--tierra-claro); color: var(--gris-texto); }
+
+.consecuencia {
+  padding: 16px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  display: none;
+  margin-top: 4px;
+}
+.consecuencia.show { display: block; animation: fadeIn 0.4s ease; }
+.consecuencia.positiva { background: #e8f8f0; border-left: 4px solid var(--verde-claro); }
+.consecuencia.neutral  { background: #FFF8E1; border-left: 4px solid var(--tierra-claro); }
+.consecuencia.negativa { background: #fdecea; border-left: 4px solid #e57373; }
+.consecuencia .c-titulo {
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.consecuencia.positiva .c-titulo { color: var(--verde); }
+.consecuencia.neutral  .c-titulo { color: #7B6000; }
+.consecuencia.negativa .c-titulo { color: var(--rojo-error); }
+
+.btn-reset-escenario {
+  margin-top: 14px;
+  padding: 9px 22px;
+  background: transparent;
+  color: var(--gris-medio);
+  border: 1px solid var(--gris-linea);
+  border-radius: 30px;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  display: none;
+  transition: all 0.2s;
+}
+.btn-reset-escenario:hover { border-color: var(--verde-claro); color: var(--verde); }
+.btn-reset-escenario.show { display: inline-block; }
+
+/* ── FOOTER ── */
+.footer-mod {
+  text-align: center;
+  padding: 12px 0 0;
+  font-size: 12px;
+  color: var(--gris-medio);
+}
+.footer-mod a { color: var(--verde); text-decoration: none; }
+
+/* ── RESPONSIVO ── */
+@media (max-width: 600px) {
+  .header-inner { flex-direction: column; gap: 14px; }
+  .card-avatar { flex-direction: column; gap: 12px; }
+  .stat-box { flex-direction: column; gap: 10px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="avatar-header">🌱</div>
+    <div class="header-text">
+      <div class="badge-unc">Universidad de Cundinamarca · Posgrado en Calidad y Desarrollo de Software</div>
+      <h1>Transformación Digital en la Agricultura Rural</h1>
+      <p>Guía didáctica interactiva para la comprensión, apropiación y aplicación de tecnologías digitales en el agro colombiano.</p>
+    </div>
+  </div>
+</header>
+
+<!-- NAVEGACIÓN -->
+<nav class="nav-modulos">
+  <button class="nav-btn activo" onclick="mostrarModulo(0, this)">🌾 Módulo 1: La brecha digital</button>
+  <button class="nav-btn" onclick="mostrarModulo(1, this)">📱 Módulo 2: Herramientas TIC</button>
+  <button class="nav-btn" onclick="mostrarModulo(2, this)">⚖️ Módulo 3: Decisiones reales</button>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- ══════════════════════════════════════════
+       MÓDULO 1: LA BRECHA DIGITAL
+  ══════════════════════════════════════════ -->
+  <section class="modulo visible" id="mod-0">
+
+    <!-- Avatar + guion -->
+    <div class="card-avatar">
+      <div class="avatar-icon verde">👩‍🏫</div>
+      <div>
+        <div class="guion-nombre">Profa. Andrea · Investigadora</div>
+        <p class="guion-texto">
+          Bienvenidos. En este primer módulo vamos a entender juntos por qué la tecnología digital 
+          puede transformar el campo, pero también por qué <strong>no ha llegado a todos por igual</strong>. 
+          Conocer el problema es el primer paso para poder resolverlo. ¿Estás listo?
+        </p>
+      </div>
+    </div>
+
+    <!-- Estadística -->
+    <div class="stat-box">
+      <div class="stat-numero">28.8%</div>
+      <div class="stat-desc">
+        <strong style="display:block;font-size:16px;margin-bottom:4px;">Solo 1 de cada 3 familias rurales tiene internet en Colombia</strong>
+        Estudio nacional 2024 · Mientras en las ciudades la conectividad supera el 70%, 
+        el campo queda rezagado en la era digital.
+      </div>
+    </div>
+
+    <h2 class="seccion-titulo">¿Qué es la brecha digital?</h2>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="ic-titulo"><span>📡</span> Acceso limitado</div>
+        <p>Falta de infraestructura de internet y dispositivos en zonas rurales alejadas de los centros urbanos.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-titulo"><span>📚</span> Baja alfabetización digital</div>
+        <p>Muchos agricultores nunca han recibido formación en uso de apps, plataformas o herramientas digitales.</p>
+      </div>
+      <div class="ic-card info-card">
+        <div class="ic-titulo"><span>💰</span> Barreras económicas</div>
+        <p>El costo de dispositivos, planes de datos y tecnología agrícola supera el ingreso disponible de pequeños productores.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-titulo"><span>🤝</span> Resistencia cultural</div>
+        <p>Desconfianza hacia lo desconocido y apego a métodos tradicionales que han funcionado por generaciones.</p>
+      </div>
+    </div>
+
+    <!-- Avatar transición al quiz -->
+    <div class="card-avatar">
+      <div class="avatar-icon tierra">👨‍🌾</div>
+      <div>
+        <div class="guion-nombre">Don Carlos · Agricultor de Cundinamarca</div>
+        <p class="guion-texto">
+          Mire, yo llevo 30 años sembrando papa y nunca necesité un celular para eso. 
+          Pero el año pasado perdí media cosecha por una helada que no vi venir... 
+          Me dijeron que hay una <strong>app que avisa el clima con días de anticipación</strong>. 
+          ¿Será verdad eso? Cuénteme, ¿qué sabe usted sobre esto?
+        </p>
+      </div>
+    </div>
+
+    <!-- CUESTIONARIO 1 -->
+    <div class="quiz-container" id="quiz-1">
+      <div class="quiz-header">
+        <span class="tag">CUESTIONARIO</span>
+        <h3>¿Qué tanto sabes sobre la brecha digital agrícola?</h3>
+      </div>
+      <div class="progreso-bar"><div class="progreso-fill" id="prog-1" style="width:0%"></div></div>
+      <div id="q1-area"></div>
+      <div class="resultado-quiz" id="res-1">
+        <div class="score" id="res-1-score"></div>
+        <div class="score-label">respuestas correctas</div>
+        <div class="mensaje" id="res-1-msg"></div>
+        <button class="btn-reiniciar" onclick="iniciarQuiz(quiz1data, 'q1-area', 'prog-1', 'res-1', 3)">↺ Intentar de nuevo</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       MÓDULO 2: HERRAMIENTAS TIC
+  ══════════════════════════════════════════ -->
+  <section class="modulo" id="mod-1">
+
+    <div class="card-avatar">
+      <div class="avatar-icon azul">👩‍💻</div>
+      <div>
+        <div class="guion-nombre">Ing. Sofía · Extensionista rural digital</div>
+        <p class="guion-texto">
+          Ahora que entendemos el problema, ¡vamos a ver las soluciones! 
+          Hay herramientas que ya están disponibles y que productores de todo el mundo 
+          están usando para <strong>mejorar sus cosechas, reducir costos y vender mejor</strong>. 
+          El reto está en adaptarlas a nuestra realidad rural colombiana.
+        </p>
+      </div>
+    </div>
+
+    <h2 class="seccion-titulo">Tecnologías clave para el agro</h2>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="ic-titulo"><span>🌡️</span> Sensores IoT</div>
+        <p>Dispositivos que miden humedad del suelo, temperatura y nutrientes en tiempo real, enviando datos al celular.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-titulo"><span>📲</span> Apps móviles</div>
+        <p>Desde clima y mercado de precios hasta guías de plagas: existen apps gratuitas diseñadas para agricultores.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-titulo"><span>🛸</span> Drones agrícolas</div>
+        <p>Permiten monitorear cultivos desde el aire, detectar zonas enfermas y aplicar fertilizantes con precisión.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-titulo"><span>🛒</span> Plataformas digitales</div>
+        <p>Marketplace y apps que conectan directamente al productor con el comprador, eliminando intermediarios.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-titulo"><span>☁️</span> Big Data climático</div>
+        <p>Análisis de grandes volúmenes de datos históricos para predecir sequías, heladas o exceso de lluvia.</p>
+      </div>
+      <div class="info-card">
+        <div class="ic-titulo"><span>🌐</span> Plataformas de capacitación</div>
+        <p>Cursos virtuales accesibles desde el celular para que el agricultor aprenda a manejar tecnología a su ritmo.</p>
+      </div>
+    </div>
+
+    <div class="card-avatar">
+      <div class="avatar-icon verde">👩‍🏫</div>
+      <div>
+        <div class="guion-nombre">Profa. Andrea · Investigadora</div>
+        <p class="guion-texto">
+          Es importante recordar que <strong>no todas las tecnologías son adecuadas para todos los contextos</strong>. 
+          Un sensor IoT requiere conectividad estable; un dron requiere capacitación y puede ser costoso. 
+          La clave está en identificar qué herramienta resuelve mejor el problema específico de cada comunidad.
+        </p>
+      </div>
+    </div>
+
+    <!-- CUESTIONARIO 2 -->
+    <div class="quiz-container" id="quiz-2">
+      <div class="quiz-header">
+        <span class="tag">CUESTIONARIO</span>
+        <h3>Identifica la herramienta correcta para cada situación</h3>
+      </div>
+      <div class="progreso-bar"><div class="progreso-fill" id="prog-2" style="width:0%"></div></div>
+      <div id="q2-area"></div>
+      <div class="resultado-quiz" id="res-2">
+        <div class="score" id="res-2-score"></div>
+        <div class="score-label">respuestas correctas</div>
+        <div class="mensaje" id="res-2-msg"></div>
+        <button class="btn-reiniciar" onclick="iniciarQuiz(quiz2data, 'q2-area', 'prog-2', 'res-2', 3)">↺ Intentar de nuevo</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       MÓDULO 3: ESCENARIOS DE DECISIÓN
+  ══════════════════════════════════════════ -->
+  <section class="modulo" id="mod-2">
+
+    <div class="card-avatar">
+      <div class="avatar-icon morado">🧑‍🤝‍🧑</div>
+      <div>
+        <div class="guion-nombre">Equipo ODC · Autores</div>
+        <p class="guion-texto">
+          Llegó el momento más importante: <strong>tomar decisiones reales</strong>. 
+          En estos escenarios vas a ponerte en los zapatos de comunidades rurales colombianas 
+          y decidir qué hacer ante situaciones concretas. No hay una única respuesta perfecta, 
+          pero sí consecuencias que aprender.
+        </p>
+      </div>
+    </div>
+
+    <h2 class="seccion-titulo">Escenarios de decisión</h2>
+
+    <!-- ESCENARIO 1 -->
+    <div class="escenario-container">
+      <div class="escenario-img">🏔️</div>
+      <div class="escenario-body">
+        <span class="escenario-tag">ESCENARIO 1 · CONECTIVIDAD</span>
+        <h3>La vereda de Río Frío no tiene señal estable</h3>
+        <div class="contexto">
+          La asociación de caficultores de Río Frío (Cundinamarca) quiere mejorar su productividad con tecnología. 
+          Tienen un presupuesto limitado de $2 millones de pesos y solo el 40% de los socios tiene un smartphone básico. 
+          La señal de internet llega intermitente solo algunos días. <br><br>
+          <strong>¿Qué decisión tomarían?</strong>
+        </div>
+        <div class="decisiones" id="esc1-decisiones">
+          <button class="decision-btn" onclick="elegirDecision('esc1', 0, this)">
+            <span class="d-num">A</span>
+            Comprar una estación de sensores IoT conectada a internet para monitoreo en tiempo real del cultivo.
+          </button>
+          <button class="decision-btn" onclick="elegirDecision('esc1', 1, this)">
+            <span class="d-num">B</span>
+            Invertir en capacitación presencial y apps que funcionen sin internet (offline) para los socios.
+          </button>
+          <button class="decision-btn" onclick="elegirDecision('esc1', 2, this)">
+            <span class="d-num">C</span>
+            Esperar a que llegue fibra óptica al municipio antes de tomar cualquier decisión tecnológica.
+          </button>
+        </div>
+        <div class="consecuencia negativa" id="esc1-con-0">
+          <div class="c-titulo">⚠️ Consecuencia: Alta inversión, baja utilidad</div>
+          Los sensores quedan inoperantes los días sin señal, que son la mayoría. El presupuesto se agota 
+          sin obtener los datos esperados y los socios pierden confianza en la tecnología. 
+          Sin conectividad estable, esta solución no es viable aún.
+        </div>
+        <div class="consecuencia positiva" id="esc1-con-1">
+          <div class="c-titulo">✅ Consecuencia: Decisión estratégica y sostenible</div>
+          Los socios aprenden a usar apps como <em>Agronet</em> o <em>SIPSA</em> que funcionan offline para 
+          consultar precios y guías de cultivo. La capacitación presencial crea confianza y empodera a la comunidad. 
+          Es el primer paso sólido hacia la apropiación tecnológica real.
+        </div>
+        <div class="consecuencia neutral" id="esc1-con-2">
+          <div class="c-titulo">⏳ Consecuencia: Oportunidad perdida a corto plazo</div>
+          Esperar es comprensible, pero las cosechas continúan sin optimización. 
+          Existen soluciones que no dependen de internet y que se podrían implementar hoy. 
+          La espera pasiva puede durar años sin garantías de infraestructura.
+        </div>
+        <button class="btn-reset-escenario" id="esc1-reset" onclick="resetEscenario('esc1')">↺ Elegir de nuevo</button>
+      </div>
+    </div>
+
+    <!-- ESCENARIO 2 -->
+    <div class="escenario-container">
+      <div class="escenario-img">🌽</div>
+      <div class="escenario-body">
+        <span class="escenario-tag">ESCENARIO 2 · COMERCIALIZACIÓN</span>
+        <h3>Los intermediarios se llevan el 60% de la ganancia</h3>
+        <div class="contexto">
+          Una familia maicera del Tolima vende su producción a un intermediario que les paga $300 pesos por kilo, 
+          pero en el mercado se vende a $800 pesos. Tienen un celular con datos móviles básicos. 
+          Un extensionista les comenta que hay plataformas digitales para vender directo. 
+          <br><br><strong>¿Qué decisión toman?</strong>
+        </div>
+        <div class="decisiones" id="esc2-decisiones">
+          <button class="decision-btn" onclick="elegirDecision('esc2', 0, this)">
+            <span class="d-num">A</span>
+            Registrarse en Mercado Libre o Rappi para vender el maíz en la ciudad directamente.
+          </button>
+          <button class="decision-btn" onclick="elegirDecision('esc2', 1, this)">
+            <span class="d-num">B</span>
+            Unirse a una cooperativa digital local que ya negocia colectivamente y usa plataformas B2B.
+          </button>
+          <button class="decision-btn" onclick="elegirDecision('esc2', 2, this)">
+            <span class="d-num">C</span>
+            Seguir con el intermediario; el trámite digital parece muy complicado y arriesgado.
+          </button>
+        </div>
+        <div class="consecuencia neutral" id="esc2-con-0">
+          <div class="c-titulo">⚠️ Riesgo moderado: logística compleja</div>
+          Estas plataformas son para productos al consumidor final. La logística de envíos masivos de maíz 
+          desde el campo es compleja y costosa. Sin experiencia ni red de distribución, 
+          pueden perder más de lo que ganan. No es la primera opción más adecuada para este caso.
+        </div>
+        <div class="consecuencia positiva" id="esc2-con-1">
+          <div class="c-titulo">✅ Decisión colectiva e inteligente</div>
+          Al unirse a la cooperativa, la familia accede a precios negociados directamente con supermercados 
+          y restaurantes. La tecnología opera colectivamente (no individualmente), reduciendo la curva de 
+          aprendizaje. Pueden incrementar sus ingresos hasta en un 40% en la primera cosecha.
+        </div>
+        <div class="consecuencia negativa" id="esc2-con-2">
+          <div class="c-titulo">❌ Consecuencia: Ciclo de dependencia</div>
+          Mantenerse con el intermediario perpetúa la desventaja económica. Sin información de precios 
+          de mercado, la familia no puede negociar. La tecnología digital es precisamente la herramienta 
+          que rompe este ciclo; no usar ninguna es la opción más costosa a largo plazo.
+        </div>
+        <button class="btn-reset-escenario" id="esc2-reset" onclick="resetEscenario('esc2')">↺ Elegir de nuevo</button>
+      </div>
+    </div>
+
+    <!-- ESCENARIO 3 -->
+    <div class="escenario-container">
+      <div class="escenario-img">🌧️</div>
+      <div class="escenario-body">
+        <span class="escenario-tag">ESCENARIO 3 · CAMBIO CLIMÁTICO</span>
+        <h3>Las lluvias ya no son como antes en el Huila</h3>
+        <div class="contexto">
+          Una comunidad productora de cacao en el Huila nota que los patrones de lluvia cambiaron: 
+          hay sequías más largas e inundaciones repentinas. Sus métodos tradicionales de siembra 
+          ya no predicen bien las temporadas. Un municipio vecino usa datos satelitales de la FAO 
+          para planificar sus siembras.
+          <br><br><strong>¿Qué medida toma esta comunidad?</strong>
+        </div>
+        <div class="decisiones" id="esc3-decisiones">
+          <button class="decision-btn" onclick="elegirDecision('esc3', 0, this)">
+            <span class="d-num">A</span>
+            Ignorar los cambios y mantener el calendario de siembra tradicional que siempre usaron.
+          </button>
+          <button class="decision-btn" onclick="elegirDecision('esc3', 1, this)">
+            <span class="d-num">B</span>
+            Contactar al IDEAM y la FAO para acceder gratis a datos climáticos satelitales y ajustar sus siembras.
+          </button>
+          <button class="decision-btn" onclick="elegirDecision('esc3', 2, this)">
+            <span class="d-num">C</span>
+            Comprar un costoso sistema de riego automatizado como solución inmediata.
+          </button>
+        </div>
+        <div class="consecuencia negativa" id="esc3-con-0">
+          <div class="c-titulo">❌ Consecuencia: Pérdida de cosecha inevitable</div>
+          El cambio climático no da marcha atrás. Ignorarlo significa exponerse año tras año a pérdidas 
+          crecientes. El conocimiento tradicional es valioso, pero debe complementarse con datos actuales 
+          para sobrevivir en la era del cambio climático.
+        </div>
+        <div class="consecuencia positiva" id="esc3-con-1">
+          <div class="c-titulo">✅ Solución accesible y sostenible</div>
+          El IDEAM y la FAO ofrecen datos climáticos gratuitos y accesibles desde el celular. 
+          Al combinar el conocimiento tradicional de la comunidad con información satelital, 
+          se puede ajustar el calendario de siembra y reducir pérdidas hasta en un 35%. 
+          Costo de implementación: prácticamente cero.
+        </div>
+        <div class="consecuencia neutral" id="esc3-con-2">
+          <div class="c-titulo">⚠️ Solución parcial y costosa</div>
+          El riego automatizado ayuda con las sequías, pero no resuelve el problema raíz: 
+          no saber cuándo sembrar. Además, su costo puede no ser recuperable en una sola temporada. 
+          Primero se necesita información climática confiable; luego, si hay recursos, el riego.
+        </div>
+        <button class="btn-reset-escenario" id="esc3-reset" onclick="resetEscenario('esc3')">↺ Elegir de nuevo</button>
+      </div>
+    </div>
+
+    <div class="card-avatar">
+      <div class="avatar-icon tierra">👨‍🌾</div>
+      <div>
+        <div class="guion-nombre">Don Carlos · Agricultor de Cundinamarca</div>
+        <p class="guion-texto">
+          ¿Sabe qué me queda de todo esto? Que la tecnología no es el enemigo, ni tampoco la solución mágica. 
+          Lo que necesitamos es <strong>aprender a usarla a nuestro ritmo y con nuestras condiciones</strong>. 
+          Con acompañamiento, con información clara y con apoyo. Así como lo que estamos haciendo aquí hoy.
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="footer-mod">
+    ODC desarrollado por Zamir E. Patarroyo & Kevin S. Fuquen · Universidad de Cundinamarca 2026
+    &nbsp;·&nbsp; <a href="https://canva.link/p0t8ndjj1m0je3e" target="_blank">Ver en Canva →</a>
+  </div>
+
+</main>
+
+<script>
+// ── DATOS QUIZ 1 ──
+const quiz1data = [
+  {
+    pregunta: "Según datos de 2024, ¿qué porcentaje de la población rural colombiana tiene acceso a internet?",
+    opciones: ["28.8%", "52.3%", "71.4%", "15.6%"],
+    correcta: 0,
+    feedbackOk:  "¡Correcto! Solo el 28.8% de los hogares rurales tiene conexión a internet en Colombia, lo que evidencia la profundidad de la brecha digital. (Díaz, 2024)",
+    feedbackMal: "La respuesta correcta es 28.8%. Este dato fue publicado en 2024 y refleja la grave desigualdad de acceso entre zonas urbanas y rurales del país."
+  },
+  {
+    pregunta: "¿Cuál de las siguientes NO es una barrera para la adopción digital en el agro colombiano?",
+    opciones: [
+      "Falta de alfabetización digital en agricultores",
+      "Exceso de oferta tecnológica disponible",
+      "Resistencia cultural al cambio tecnológico",
+      "Altos costos de dispositivos y datos móviles"
+    ],
+    correcta: 1,
+    feedbackOk:  "¡Exacto! El problema no es exceso de tecnología disponible, sino todo lo contrario: la falta de acceso, formación y recursos para adoptarla.",
+    feedbackMal: "La respuesta correcta es 'Exceso de oferta tecnológica'. En el agro colombiano el problema real es la falta de acceso, no la abundancia de tecnología."
+  },
+  {
+    pregunta: "¿Qué significa 'alfabetización digital' en el contexto del sector agrícola rural?",
+    opciones: [
+      "Saber leer y escribir usando una computadora",
+      "Tener acceso a internet de alta velocidad en la finca",
+      "Capacidad de comprender, usar y aprovechar herramientas digitales en el trabajo agrícola",
+      "Conocer todos los lenguajes de programación disponibles"
+    ],
+    correcta: 2,
+    feedbackOk:  "¡Muy bien! La alfabetización digital va mucho más allá de lo básico: implica poder usar apps de clima, plataformas de venta, sensores y redes de información para mejorar la producción.",
+    feedbackMal: "La respuesta correcta es la capacidad de comprender y usar herramientas digitales en el contexto agrícola. No se trata solo de acceso, sino de habilidades prácticas de uso."
+  }
+];
+
+// ── DATOS QUIZ 2 ──
+const quiz2data = [
+  {
+    pregunta: "Un agricultor de tomate quiere saber exactamente cuánta agua necesita su cultivo cada día sin desperdiciar. ¿Qué tecnología es la más adecuada?",
+    opciones: [
+      "Una app de noticias agrícolas en el celular",
+      "Sensores IoT de humedad del suelo conectados a un sistema de riego automatizado",
+      "Un drone para fotografiar el cultivo desde el aire",
+      "Una plataforma de e-commerce para vender tomates"
+    ],
+    correcta: 1,
+    feedbackOk:  "¡Correcto! Los sensores IoT de humedad miden en tiempo real el estado del suelo y pueden activar el riego solo cuando es necesario, ahorrando agua hasta un 40%.",
+    feedbackMal: "La solución ideal aquí son los sensores IoT de humedad. Miden el estado real del suelo en tiempo real y pueden automatizar el riego, evitando desperdicios."
+  },
+  {
+    pregunta: "Una asociación de paneleros quiere eliminar intermediarios y vender directamente a compradores en Bogotá. ¿Cuál es su mejor primera herramienta?",
+    opciones: [
+      "Drones de monitoreo de cultivos",
+      "Sensores de calidad del aire",
+      "Una plataforma digital de comercialización directa agro-consumidor",
+      "Un sistema de predicción climática"
+    ],
+    correcta: 2,
+    feedbackOk:  "¡Excelente! Plataformas como Agronet, MercaFood o cooperativas digitales permiten conectar directamente al productor con el comprador, mejorando significativamente los márgenes de ganancia.",
+    feedbackMal: "La herramienta correcta es una plataforma digital de comercialización. Permite vender directamente sin intermediarios, lo que puede duplicar los ingresos del productor."
+  },
+  {
+    pregunta: "¿Cuál de estos factores es el MÁS crítico antes de invertir en tecnología digital para una comunidad rural?",
+    opciones: [
+      "Que la tecnología sea la más moderna disponible en el mercado",
+      "Que sea la misma que usan otros países desarrollados",
+      "Que responda a las necesidades específicas de la comunidad y que haya formación para usarla",
+      "Que tenga el precio más bajo posible sin importar su funcionalidad"
+    ],
+    correcta: 2,
+    feedbackOk:  "¡Muy bien! La tecnología más sofisticada o cara no siempre es la mejor. Lo crucial es que resuelva el problema real de esa comunidad y que exista capacitación para su uso efectivo.",
+    feedbackMal: "El factor más crítico es que la tecnología responda a las necesidades reales de la comunidad y que haya formación para usarla. Sin apropiación real, la mejor tecnología fracasa."
+  }
+];
+
+// ── ESTADO ──
+let estadoQuiz = {};
+
+// ── INICIAR QUIZ ──
+function iniciarQuiz(data, areaId, progId, resId, totalPregs) {
+  estadoQuiz[areaId] = { data, progId, resId, total: totalPregs, actual: 0, correctas: 0 };
+  document.getElementById(resId).classList.remove('show');
+  mostrarPregunta(areaId);
+}
+
+function mostrarPregunta(areaId) {
+  const s = estadoQuiz[areaId];
+  const { data, progId, resId, total, actual } = s;
+  const area = document.getElementById(areaId);
+
+  if (actual >= total) {
+    area.innerHTML = '';
+    const res = document.getElementById(resId);
+    res.classList.add('show');
+    document.getElementById(resId + '-score').textContent = s.correctas + '/' + total;
+    const pct = s.correctas / total;
+    let msg = '';
+    if (pct === 1)   msg = '¡Perfecto! Dominas los conceptos clave. Puedes avanzar al siguiente módulo con confianza.';
+    else if (pct >= 0.67) msg = '¡Muy bien! Tienes una base sólida. Revisa las respuestas incorrectas para reforzar tu aprendizaje.';
+    else              msg = 'Vamos bien, pero hay conceptos por reforzar. Te recomendamos releer la sección teórica antes de reintentar.';
+    document.getElementById(resId + '-msg').textContent = msg;
+    document.getElementById(progId).style.width = '100%';
+    return;
+  }
+
+  const q = data[actual];
+  const letras = ['A','B','C','D'];
+  const pct = (actual / total) * 100;
+  document.getElementById(progId).style.width = pct + '%';
+
+  let html = `<div class="pregunta-num">Pregunta ${actual + 1} de ${total}</div>`;
+  html += `<div class="pregunta-texto">${q.pregunta}</div>`;
+  html += `<div class="opciones">`;
+  q.opciones.forEach((op, i) => {
+    html += `<button class="opcion" onclick="responder('${areaId}', ${i})" id="${areaId}-op-${i}">
+      <span class="letra">${letras[i]}</span>${op}
+    </button>`;
+  });
+  html += `</div>`;
+  html += `<div class="feedback-box" id="${areaId}-fb"></div>`;
+  html += `<button class="btn-siguiente" id="${areaId}-sig" onclick="avanzar('${areaId}')">Siguiente pregunta →</button>`;
+  area.innerHTML = html;
+}
+
+function responder(areaId, idx) {
+  const s = estadoQuiz[areaId];
+  const q = s.data[s.actual];
+  const esCorrecta = (idx === q.correcta);
+  if (esCorrecta) s.correctas++;
+
+  // Deshabilitar todas
+  for (let i = 0; i < q.opciones.length; i++) {
+    const btn = document.getElementById(areaId + '-op-' + i);
+    btn.disabled = true;
+    if (i === q.correcta) btn.classList.add('correcta');
+    else if (i === idx && !esCorrecta) btn.classList.add('incorrecta');
+  }
+
+  const fb = document.getElementById(areaId + '-fb');
+  fb.className = 'feedback-box show ' + (esCorrecta ? 'ok' : 'mal');
+  fb.innerHTML = (esCorrecta ? '✅ ' : '❌ ') + (esCorrecta ? q.feedbackOk : q.feedbackMal);
+
+  const sig = document.getElementById(areaId + '-sig');
+  sig.textContent = (s.actual + 1 >= s.total) ? 'Ver resultados →' : 'Siguiente pregunta →';
+  sig.classList.add('show');
+}
+
+function avanzar(areaId) {
+  estadoQuiz[areaId].actual++;
+  mostrarPregunta(areaId);
+}
+
+// ── ESCENARIOS ──
+function elegirDecision(escId, idx, btn) {
+  const contenedor = document.getElementById(escId + '-decisiones');
+  const btns = contenedor.querySelectorAll('.decision-btn');
+  btns.forEach(b => { b.disabled = true; });
+  btn.classList.add('elegida');
+
+  // ocultar todas las consecuencias
+  [0,1,2].forEach(i => {
+    const c = document.getElementById(escId + '-con-' + i);
+    if (c) c.classList.remove('show');
+  });
+  const target = document.getElementById(escId + '-con-' + idx);
+  if (target) target.classList.add('show');
+
+  const reset = document.getElementById(escId + '-reset');
+  if (reset) reset.classList.add('show');
+}
+
+function resetEscenario(escId) {
+  const contenedor = document.getElementById(escId + '-decisiones');
+  const btns = contenedor.querySelectorAll('.decision-btn');
+  btns.forEach(b => { b.disabled = false; b.classList.remove('elegida'); });
+  [0,1,2].forEach(i => {
+    const c = document.getElementById(escId + '-con-' + i);
+    if (c) c.classList.remove('show');
+  });
+  const reset = document.getElementById(escId + '-reset');
+  if (reset) reset.classList.remove('show');
+}
+
+// ── MÓDULOS ──
+function mostrarModulo(idx, btnEl) {
+  document.querySelectorAll('.modulo').forEach((m, i) => {
+    m.classList.toggle('visible', i === idx);
+  });
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('activo'));
+  btnEl.classList.add('activo');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── INICIALIZAR QUIZZES ──
+iniciarQuiz(quiz1data, 'q1-area', 'prog-1', 'res-1', 3);
+iniciarQuiz(quiz2data, 'q2-area', 'prog-2', 'res-2', 3);
+</script>
+</body>
+</html>
